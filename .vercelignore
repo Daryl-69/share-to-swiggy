@@ -1,0 +1,11 @@
+# Never upload secrets or the owner's Swiggy sign-in, and nothing the web app doesn't run on.
+.env
+.env.*
+.swiggy-auth.json
+android/
+eval/
+extension/
+test/
+.impeccable/
+*.apk
+*.jks

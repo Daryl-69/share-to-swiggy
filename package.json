@@ -1,0 +1,18 @@
+{
+  "name": "share-to-swiggy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Share a food reel or screenshot, get the restaurant or the same dish on Swiggy.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

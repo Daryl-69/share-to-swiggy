@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's mark, an arrow dropping into a bowl ("share it, get the food"), inside the adaptive icon's safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.9" android:scaleY="1.9" android:translateX="16" android:translateY="17.4">
+        <path android:fillColor="#FFFFFF" android:pathData="M7.5,20.5h25a12.5,12.5 0,0 1,-25 0z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M20,5.5v10.5M14.8,11.2l5.2,5.2 5.2,-5.2" />
+    </group>
+</vector>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Share to Swiggy</string>
+    <string name="shot_description">Takes one screenshot when you share a reel to Share to Swiggy, so the app can read the dish, the caption and the location tag. It takes screenshots only then. It doesn\'t read what\'s on your screen or press anything.</string>
+</resources>

@@ -1,0 +1,43 @@
+/* The app's own screens (setup, sending, can't reach the server), in the web app's Swiggy language. */
+@font-face { font-family: "Urbanist"; font-weight: 100 900; font-display: swap; src: url("fonts/urbanist-latin.woff2") format("woff2"); }
+:root { --ink: rgba(2, 6, 12, 0.92); --ink-75: rgba(2, 6, 12, 0.75); --ink-60: rgba(2, 6, 12, 0.6); --ink-15: rgba(2, 6, 12, 0.15);
+  --orange: #ff5200; --orange-text: #cf3e00; --green-text: #116649; --green-tint: #e9f7f1; --red-text: #c0213c; --red-tint: #ffecef; --well: #f0f0f5; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.4 "Urbanist", system-ui, sans-serif; letter-spacing: -0.2px; caret-color: var(--orange); -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(255, 82, 0, 0.22); }
+:focus-visible { outline: 3px solid rgba(255, 82, 0, 0.55); outline-offset: 2px; border-radius: 8px; }
+h1, h2 { margin: 0; letter-spacing: -0.45px; }
+p { margin: 0; }
+button { font: inherit; letter-spacing: inherit; }
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.top { background: var(--orange); color: #fff; padding: 22px 18px 20px; display: flex; align-items: center; gap: 12px; }
+.top h1 { font-size: 22px; font-weight: 800; }
+.top p { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 8px; background: rgba(0, 0, 0, 0.25); font-size: 14px; font-weight: 700; } /* 5.4:1 on the orange */
+.mark { width: 42px; height: 42px; }
+.wrap { padding: 4px 18px 120px; }
+.step { padding: 20px 0; border-top: 12px solid var(--well); margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+.step:first-child { border-top: 0; }
+.step-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.step h2 { font-size: 19px; font-weight: 800; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; font-size: 14px; font-weight: 800; }
+.chip.ok { background: var(--green-tint); color: var(--green-text); }
+.chip.todo { background: var(--well); color: var(--ink-75); }
+.chip svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.step > p { font-size: 15px; color: var(--ink-75); margin-top: 6px; font-weight: 500; }
+.field { display: flex; align-items: center; gap: 10px; margin-top: 14px; height: 52px; padding: 0 14px; border-radius: 12px; background: var(--well); color: var(--ink-60); }
+.field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: 600 15px "Urbanist", system-ui, sans-serif; color: var(--ink); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.btn { height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--ink-15); background: #fff; box-shadow: 0 2px 8px rgba(27, 30, 36, 0.08); color: var(--orange-text); font-size: 16px; font-weight: 800; cursor: pointer; }
+.msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+.msg.ok { background: var(--green-tint); color: var(--green-text); }
+.msg.bad { background: var(--red-tint); color: var(--red-text); }
+.hint { margin-top: 12px; font-size: 14px; color: var(--ink-60); font-weight: 500; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px 14px; background: #fff; box-shadow: 0 -4px 16px rgba(27, 30, 36, 0.1); }
+.cta { width: 100%; height: 54px; border: 0; border-radius: 12px; background: var(--orange); color: #fff; font-size: 19px; font-weight: 800; box-shadow: 0 4px 12px rgba(207, 62, 0, 0.25); cursor: pointer; }
+.note { padding: 24px 20px; }
+.note h2 { font-size: 21px; font-weight: 800; }
+.note p { margin-top: 10px; font-size: 15px; font-weight: 500; color: var(--ink-75); }
+.spin { display: inline-block; width: 18px; height: 18px; margin-right: 10px; border-radius: 50%; border: 2.5px solid #fff1ea; border-top-color: var(--orange); animation: spin 0.8s linear infinite; vertical-align: -3px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

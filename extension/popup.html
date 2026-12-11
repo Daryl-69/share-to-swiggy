@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 290px; margin: 0; padding: 14px; font: 14px/1.45 system-ui, "Segoe UI", sans-serif; color: #1c1b1a; }
+  h1 { font-size: 16px; margin: 0 0 4px; color: #b34405; }
+  p { margin: 0 0 10px; color: #625d57; }
+  button { width: 100%; min-height: 42px; border: 0; border-radius: 9px; background: #e8590c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #e8590c; outline-offset: 2px; }
+  #msg { margin: 10px 0 0; color: #c92a2a; min-height: 1em; }
+  details { margin-top: 8px; color: #625d57; }
+  label { display: block; margin: 8px 0 4px; font-weight: 600; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; border: 1px solid #ddd; border-radius: 7px; }
+</style>
+</head>
+<body>
+  <h1>Share to Swiggy</h1>
+  <p>Pause where the food and the caption show, then press the button.</p>
+  <button id="go" type="button">Find this food on Swiggy</button>
+  <p id="msg" role="status"></p>
+  <details>
+    <summary>App address</summary>
+    <label for="server">Where Share to Swiggy is running</label>
+    <input id="server" type="url" placeholder="http://localhost:3000">
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>

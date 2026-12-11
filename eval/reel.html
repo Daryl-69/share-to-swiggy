@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=412">
+<!-- A stand-in Instagram reel screen for the reading eval: caption, location tag, handle, on-video text, photo. -->
+<style>
+  body { margin: 0; width: 412px; height: 915px; background: #111; color: #fff; font: 14px system-ui, sans-serif; position: relative; overflow: hidden; }
+  .photo { position: absolute; top: 170px; left: 0; width: 412px; height: 412px; object-fit: cover; }
+  .top { position: absolute; top: 18px; left: 16px; font-weight: 700; font-size: 20px; }
+  .overlay { position: absolute; top: 120px; left: 20px; right: 20px; text-align: center; font: 900 30px/1.15 Impact, system-ui, sans-serif; text-transform: uppercase; text-shadow: 0 3px 10px #000; }
+  .overlay small { display: block; margin-top: 380px; font: 800 20px system-ui, sans-serif; text-transform: none; }
+  .cap { position: absolute; left: 14px; right: 70px; bottom: 90px; line-height: 1.35; }
+  .user { font-weight: 700; margin-bottom: 6px; }
+  .loc { margin-top: 8px; opacity: .9; }
+  .side { position: absolute; right: 14px; bottom: 120px; display: grid; gap: 22px; text-align: center; font-size: 12px; }
+  .sheet { position: absolute; left: 0; right: 0; top: 600px; bottom: 0; background: #fff; color: #111; border-radius: 16px 16px 0 0; padding: 16px; }
+  .sheet .friends { display: flex; gap: 14px; margin-top: 14px; font-size: 12px; text-align: center; }
+  .sheet .friends span { display: grid; gap: 6px; }
+  .sheet .friends i { width: 52px; height: 52px; border-radius: 50%; background: #d9d9de; display: block; }
+  .sheet .row { display: flex; justify-content: space-around; margin-top: 22px; font-size: 12px; }
+  .desk { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px; background: linear-gradient(#b08a62, #8a6a48); }
+  .desk img { width: 190px; height: 240px; object-fit: contain; background: #fff; border-radius: 6px; }
+</style></head>
+<body>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const add = (html) => document.body.insertAdjacentHTML('beforeend', html);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    if (q.get('products')) {
+      add(`<div class="desk">${q.get('products').split('|').map((u) => `<img src="${esc(u)}">`).join('')}</div>`);
+    } else {
+      add('<div class="top">Reels</div>');
+      if (q.get('img')) add(`<img class="photo" src="${esc(q.get('img'))}">`);
+      if (q.get('overlay')) add(`<div class="overlay">${esc(q.get('overlay'))}${q.get('overlay2') ? `<small>${esc(q.get('overlay2'))}</small>` : ''}</div>`);
+      add('<div class="side"><div>♥<br>12.4K</div><div>💬<br>318</div><div>➤</div></div>');
+      add(`<div class="cap"><div class="user">${esc(q.get('user') || 'foodie.trails')} · Follow</div><div>${esc(q.get('cap') || '')}</div>${q.get('loc') ? `<div class="loc">📍 ${esc(q.get('loc'))}</div>` : ''}</div>`);
+      // Instagram's own share panel, still open over the caption when the screenshot is taken
+      if (q.get('sheet')) add('<div class="sheet"><b>Share</b><div class="friends">' + ['Riya', 'Arjun', 'Neha', 'Kabir', 'Sana'].map((n) => `<span><i></i>${n}</span>`).join('') + '</div><div class="row"><span>Add to story</span><span>Copy link</span><span>WhatsApp</span><span>Share to…</span></div></div>');
+    }
+  </script>
+</body></html>

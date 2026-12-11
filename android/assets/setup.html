@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="app.css">
+<title>Set up Share to Swiggy</title>
+</head>
+<body>
+<header class="top">
+  <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" stroke="none"/><path d="M7.5 20.5h25a12.5 12.5 0 0 1-25 0z" fill="#ff5200" stroke="none"/><path d="M20 5.5v10.5M14.8 11.2l5.2 5.2 5.2-5.2" stroke="#ff5200" stroke-width="3.4"/></svg>
+  <div><h1>Share to Swiggy</h1><p>Set these up once</p></div>
+</header>
+
+<main class="wrap">
+  <section class="step">
+    <div class="step-head"><h2>Server link</h2><span class="chip todo" id="serverChip">To check</span></div>
+    <p>Share to Swiggy runs on the laptop. Paste the link it prints when it starts, with <b>?key=…</b> at the end: the Wi-Fi link on the same Wi-Fi or hotspot, the tunnel link from anywhere else.</p>
+    <label class="field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+      <span hidden>Server link</span>
+      <input id="address" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Server link">
+    </label>
+    <div class="row"><button class="btn" id="check" type="button">Check the connection</button></div>
+    <p class="msg" id="serverMsg" hidden></p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><h2>Automatic screenshots</h2><span class="chip todo" id="shotChip">Off</span></div>
+    <p>Instagram passes on only the link, so when you share a reel, the app takes one screenshot of it to read the dish, the caption and the location tag. It takes screenshots only then, and doesn't read your screen.</p>
+    <div class="row">
+      <button class="btn" id="shots" type="button">Turn on in Accessibility</button>
+      <button class="btn" id="appInfo" type="button">App info</button>
+    </div>
+    <p class="hint">Switch greyed out? Android blocks it for apps installed from a file until you allow it: open App info, tap ⋮ at the top right, choose Allow restricted settings, then turn it on.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><h2>Location</h2><span class="chip todo" id="locChip">Off</span></div>
+    <p>To find the restaurants and stores that deliver to you.</p>
+    <div class="row"><button class="btn" id="location" type="button">Allow location</button></div>
+  </section>
+</main>
+
+<div class="bar"><button class="cta" id="open" type="button">Open Share to Swiggy</button></div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function chip(el, ok, on, off) { el.className = 'chip ' + (ok ? 'ok' : 'todo'); el.innerHTML = ok ? tick + on : off; }
+  function say(text, ok) { const m = $('#serverMsg'); m.hidden = false; m.className = 'msg ' + (ok ? 'ok' : 'bad'); m.textContent = text; }
+  // Called by the app after a check, and when the screen comes back from Android's settings.
+  window.onCheck = (problem) => { chip($('#serverChip'), !problem, 'Connected', 'Not connected'); say(problem || 'Connected to Share to Swiggy.', !problem); };
+  window.refresh = () => {
+    const s = JSON.parse(Setup.state());
+    if (!$('#address').value) $('#address').value = s.typed;
+    chip($('#shotChip'), s.shots, 'On', 'Off');
+    chip($('#locChip'), s.location, 'Allowed', 'Off');
+    if (s.problem) { chip($('#serverChip'), false, '', 'Not connected'); say(s.problem, false); }
+  };
+  $('#check').onclick = () => { say('Checking…', true); Setup.check($('#address').value); };
+  $('#shots').onclick = () => Setup.openAccessibility();
+  $('#appInfo').onclick = () => Setup.openAppInfo();
+  $('#location').onclick = () => Setup.askLocation();
+  $('#open').onclick = () => Setup.open($('#address').value);
+  refresh();
+</script>
+</body>
+</html>

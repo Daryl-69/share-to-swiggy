@@ -1,0 +1,10 @@
+node_modules/
+.env
+.swiggy-auth.json
+android/build/
+android/release.jks
+android/keystore.pass
+android/res/mipmap-xxxhdpi/
+android/assets/fonts/
+eval/shots/
+.impeccable/reference/

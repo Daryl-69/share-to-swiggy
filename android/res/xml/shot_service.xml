@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screenshots only: no window content, and events from this app alone, so it sees nothing of other apps. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/shot_description"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:packageNames="com.sharetoswiggy.app"
+    android:notificationTimeout="1000"
+    android:canRetrieveWindowContent="false"
+    android:canTakeScreenshot="true" />
