@@ -29,7 +29,7 @@ Hackathon prototype, not an official Swiggy app.
 
 ## Try it
 
-- **On the web:** PUBLIC_URL (works on a phone or a laptop; try the samples, scan a dish or a product, or add a reel screenshot).
+- **On the web:** https://share-to-swiggy.vercel.app (works on a phone or a laptop; try the samples, scan a dish or a product, or add a reel screenshot).
 - **Android app:** download [`releases/Share-to-Swiggy.apk`](releases/Share-to-Swiggy.apk), install it (allow installing from that source when Android asks), then share a reel from Instagram to **Share to Swiggy**. It uses the public server, so it works without a laptop.
 
 The public version reads reels for anyone, but it isn't signed in to Swiggy: Swiggy only sends sign-ins back to localhost, and a public server must never act as one person's Swiggy account. So it opens Swiggy's own search for the restaurant and dish the reel names (and Instamart's search for products) instead of the exact menu item. For the exact dish, the Dineout tables and Add to cart, run your own copy and connect Swiggy (below). Each visitor can read 30 reels or photos per 10 minutes, since everyone shares the free Gemini keys.

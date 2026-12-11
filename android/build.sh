@@ -20,7 +20,7 @@ printf 'package com.sharetoswiggy.app;\n\nfinal class Defaults {\n    static fin
 
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest AndroidManifest.xml --java build/gen -A assets \
-  --min-sdk-version 30 --target-sdk-version 34 --version-code 4 --version-name 2.0 build/res.zip
+  --min-sdk-version 30 --target-sdk-version 34 --version-code 5 --version-name 2.1 build/res.zip
 # core-lambda-stubs.jar lets javac compile lambdas against android.jar (";" is the Windows path separator).
 "$JAVA_HOME/bin/javac" -source 8 -target 8 -Xlint:-options -encoding UTF-8 -bootclasspath "$JAR;$BT/core-lambda-stubs.jar" \
   -d build/classes $(find src build/gen -name '*.java')
@@ -54,4 +54,4 @@ fi
 "$JAVA_HOME/bin/java" -jar "$BT/lib/apksigner.jar" sign --v2-signing-enabled true --ks release.jks --ks-pass file:keystore.pass --ks-key-alias app \
   --out build/Share-to-Swiggy.apk build/aligned.apk
 "$JAVA_HOME/bin/java" -jar "$BT/lib/apksigner.jar" verify build/Share-to-Swiggy.apk
-echo "Built android/build/Share-to-Swiggy.apk (laptop address $SERVER)"
+echo "Built android/build/Share-to-Swiggy.apk (server $SERVER)"

@@ -73,7 +73,7 @@ public class ShareActivity extends WebActivity {
     // The server didn't answer: say so in the sheet, in the app's own design (assets/app.css).
     @Override void offline(String why) {
         web.loadDataWithBaseURL(ASSETS, page("<h2>Can't reach Share to Swiggy</h2><p>The server at " + esc(Server.address(this))
-            + " didn't answer. Is it running on the laptop, with the tunnel on if you're away from that Wi-Fi?</p>"
+            + " didn't answer. Check the phone's internet connection. If it's your own laptop, is the server running, with the tunnel on away from its Wi-Fi?</p>"
             + (why == null ? "" : "<p>" + esc(why) + "</p>")
             + "<div class='row'><button class='btn' onclick='AndroidApp.openSetup();AndroidApp.close()'>Settings</button>"
             + "<button class='btn' onclick='AndroidApp.close()'>Close</button></div>"), "text/html", "utf-8", null);
